@@ -1,29 +1,29 @@
 const db = {
-            hero: {
-                title: "",
-                rating: "",
-                time: "",
-                image: ""
-            },
-            recipes: [
-                { id: 1, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" },
-                { id: 2, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" },
-                { id: 3, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" }
-            ],
-            categories: [
-                { name: "☀️ Reggeli", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
-                { name: "🍲 Ebéd", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
-                { name: "🥗 Vacsora", bg: "bg-[#E8EFE9]", hover: "hover:bg-[#d9e6db]", text: "text-emerald-900" }
-            ],
-            news: [
-                { title: "", sub: "", time: "", image: "" },
-                { title: "", sub: "", time: "", image: "" }
-            ]
-        };
+    hero: {
+        title: "",
+        rating: "",
+        time: "",
+        image: ""
+    },
+    recipes: [
+        { id: 1, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" },
+        { id: 2, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" },
+        { id: 3, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" }
+    ],
+    categories: [
+        { name: "☀️ Reggeli", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
+        { name: "🍲 Ebéd", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
+        { name: "🥗 Vacsora", bg: "bg-[#E8EFE9]", hover: "hover:bg-[#d9e6db]", text: "text-emerald-900" }
+    ],
+    news: [
+        { title: "", sub: "", time: "", image: "" },
+        { title: "", sub: "", time: "", image: "" }
+    ]
+};
 
-        // Kiemelt Banner renderelése
-        function renderHero() {
-            document.getElementById('heroContainer').innerHTML = `
+// Kiemelt Banner renderelése
+function renderHero() {
+    document.getElementById('heroContainer').innerHTML = `
                 <div class="relative rounded-3xl overflow-hidden shadow-md bg-white border border-stone-100 group cursor-pointer">
                     <div class="h-64 sm:h-80 md:h-96 w-full overflow-hidden relative">
                         <img src="${db.hero.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -39,20 +39,20 @@ const db = {
                     </div>
                 </div>
             `;
-        }
+}
 
-        // Recept kártyák renderelése
-        function renderRecipes(items) {
-            const grid = document.getElementById('recipeGrid');
-            grid.innerHTML = '';
-            
-            if (items.length === 0) {
-                grid.innerHTML = '<p class="text-stone-500 text-sm col-span-full">Nincs találat a keresésre.</p>';
-                return;
-            }
+// Recept kártyák renderelése
+function renderRecipes(items) {
+    const grid = document.getElementById('recipeGrid');
+    grid.innerHTML = '';
 
-            items.forEach(r => {
-                grid.innerHTML += `
+    if (items.length === 0) {
+        grid.innerHTML = '<p class="text-stone-500 text-sm col-span-full">Nincs találat a keresésre.</p>';
+        return;
+    }
+
+    items.forEach(r => {
+        grid.innerHTML += `
                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-100 transition flex flex-col justify-between group cursor-pointer">
                         <div>
                             <div class="h-44 w-full overflow-hidden relative">
@@ -69,27 +69,27 @@ const db = {
                         </div>
                     </div>
                 `;
-            });
-        }
+    });
+}
 
-        // Kategóriák renderelése
-        function renderCategories() {
-            const container = document.getElementById('categoryContainer');
-            db.categories.forEach(c => {
-                container.innerHTML += `
+// Kategóriák renderelése
+function renderCategories() {
+    const container = document.getElementById('categoryContainer');
+    db.categories.forEach(c => {
+        container.innerHTML += `
                     <a href="#" class="flex items-center justify-between p-3 rounded-xl ${c.bg} ${c.hover} transition font-medium text-sm ${c.text}">
                         <span>${c.name}</span>
                         <i class="fa-solid fa-chevron-right text-xs text-stone-400"></i>
                     </a>
                 `;
-            });
-        }
+    });
+}
 
-        // Hírek renderelése
-        function renderNews() {
-            const container = document.getElementById('newsContainer');
-            db.news.forEach(n => {
-                container.innerHTML += `
+// Hírek renderelése
+function renderNews() {
+    const container = document.getElementById('newsContainer');
+    db.news.forEach(n => {
+        container.innerHTML += `
                     <div class="flex items-center gap-3 group cursor-pointer">
                         <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
                             <img src="${n.image}" class="w-full h-full object-cover group-hover:scale-105 transition">
@@ -101,30 +101,30 @@ const db = {
                         </div>
                     </div>
                 `;
-            });
-        }
+    });
+}
 
-        // Kereső logika
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase();
-            const filtered = db.recipes.filter(r => r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query));
-            renderRecipes(filtered);
-        });
+// Kereső logika
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    const filtered = db.recipes.filter(r => r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query));
+    renderRecipes(filtered);
+});
 
-        // Szűrő gombok logikája
-        function filterBy(category) {
-            if (category === 'összes') {
-                renderRecipes(db.recipes);
-            } else {
-                const filtered = db.recipes.filter(r => r.category === category);
-                renderRecipes(filtered);
-            }
-        }
+// Szűrő gombok logikája
+function filterBy(category) {
+    if (category === 'összes') {
+        renderRecipes(db.recipes);
+    } else {
+        const filtered = db.recipes.filter(r => r.category === category);
+        renderRecipes(filtered);
+    }
+}
 
-        // Oldal betöltésekor futó inicializálás
-        window.addEventListener('DOMContentLoaded', () => {
-            renderHero();
-            renderRecipes(db.recipes);
-            renderCategories();
-            renderNews();
-        });
+// Oldal betöltésekor futó inicializálás
+window.addEventListener('DOMContentLoaded', () => {
+    renderHero();
+    renderRecipes(db.recipes);
+    renderCategories();
+    renderNews();
+});
