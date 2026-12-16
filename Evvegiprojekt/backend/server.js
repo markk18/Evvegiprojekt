@@ -17,6 +17,9 @@ app.get("/api/proba", (req, res) => {
 const receptekUt = require("./utak/receptek")
 app.use("/api/receptek", receptekUt)
 
+const kategoriaUt = require("./utak/kategoria")
+app.use("/api/kategoria", kategoriaUt)
+
 const PORT = 3000;
 app.listen(PORT, () => {
     console.log("Fut")
