@@ -18,7 +18,7 @@ const db = {
 };
 
 //recept lekérés backendből
-async function betoltReceptek() {
+const betoltReceptek = async () => {
     try {
         const valasz = await fetch("http://localhost:3000/api/receptek")
         const adatok = await valasz.json()
@@ -32,7 +32,7 @@ async function betoltReceptek() {
 }
 
 // Kiemelt Banner renderelése
-function renderHero() {
+const renderHero = () => {
     document.getElementById('heroContainer').innerHTML = `
                 <div class="relative rounded-3xl overflow-hidden shadow-md bg-white border border-stone-100 group cursor-pointer">
                     <div class="h-64 sm:h-80 md:h-96 w-full overflow-hidden relative">
@@ -52,7 +52,7 @@ function renderHero() {
 }
 
 // Recept kártyák renderelése
-function renderRecipes(items) {
+const renderRecipes = (items) => {
     const grid = document.getElementById('recipeGrid');
     grid.innerHTML = '';
 
@@ -78,7 +78,7 @@ function renderRecipes(items) {
 
 
 // Kategóriák renderelése
-function renderCategories() {
+const renderCategories = () => {
     const container = document.getElementById('categoryContainer');
     db.categories.forEach(c => {
         container.innerHTML += `
@@ -91,7 +91,7 @@ function renderCategories() {
 }
 
 // Hírek renderelése
-function renderNews() {
+const renderNews = () => {
     const container = document.getElementById('newsContainer');
     db.news.forEach(n => {
         container.innerHTML += `
@@ -117,7 +117,7 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 });
 
 // Szűrő gombok logikája
-function filterBy(category) {
+const filterBy = (category) => {
     if (category === 'összes') {
         renderRecipes(db.recipes);
     } else {
