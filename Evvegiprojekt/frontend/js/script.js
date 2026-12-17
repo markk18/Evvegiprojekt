@@ -5,11 +5,7 @@ const db = {
         time: "",
         image: ""
     },
-    recipes: [
-        { id: 1, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" },
-        { id: 2, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" },
-        { id: 3, title: "", category: "", desc: "", time: "45 p", rating: "4,8", image: "" }
-    ],
+    recipes: [],
     categories: [
         { name: "☀️ Reggeli", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
         { name: "🍲 Ebéd", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
@@ -20,6 +16,20 @@ const db = {
         { title: "", sub: "", time: "", image: "" }
     ]
 };
+
+//recept lekérés backendből
+async function betoltReceptek() {
+    try {
+        const valasz = await fetch("http://localhost:3000/api/receptek")
+        const adatok = await valasz.json()
+        db.recipes = adatok
+        renderRecipes(db.recipes)
+    } catch (err) {
+        console.log(err)
+
+        document.getElementById("recipeGrid").innerHTML = "<p>Nem sikerült betölteni a recepteket. Fut a szerver?</p>"
+    }
+}
 
 // Kiemelt Banner renderelése
 function renderHero() {
@@ -53,24 +63,19 @@ function renderRecipes(items) {
 
     items.forEach(r => {
         grid.innerHTML += `
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-100 transition flex flex-col justify-between group cursor-pointer">
-                        <div>
-                            <div class="h-44 w-full overflow-hidden relative">
-                                <img src="${r.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            </div>
-                            <div class="p-4">
-                                <h3 class="font-serif font-bold text-lg text-stone-900 mb-1">${r.title}</h3>
-                                <p class="text-stone-500 text-xs line-clamp-2">${r.desc}</p>
-                            </div>
-                        </div>
-                        <div class="px-4 pb-4 pt-2 flex items-center justify-between text-xs text-stone-500 border-t border-stone-50">
-                            <span><i class="fa-regular fa-clock"></i> ${r.time}</span>
-                            <span class="text-amber-500 font-semibold"><i class="fa-solid fa-star"></i> ${r.rating}</span>
-                        </div>
-                    </div>
-                `;
+            <a href="recept.html?id=${r.recept_id}" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-100 transition flex flex-col justify-between group cursor-pointer">
+                <div class="p-4">
+                    <h3 class="font-serif font-bold text-lg text-stone-900 mb-1">${r.neve}</h3>
+                    <p class="text-stone-500 text-xs">${r.adagok} adag</p>
+                </div>
+                <div class="px-4 pb-4 pt-2 flex items-center justify-between text-xs text-stone-500 border-t border-stone-50">
+                    <span><i class="fa-regular fa-clock"></i> ${r.ido} perc</span>
+                </div>
+            </a>
+        `;
     });
 }
+
 
 // Kategóriák renderelése
 function renderCategories() {
@@ -107,7 +112,7 @@ function renderNews() {
 // Kereső logika
 document.getElementById('searchInput').addEventListener('input', (e) => {
     const query = e.target.value.toLowerCase();
-    const filtered = db.recipes.filter(r => r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query));
+    const filtered = db.recipes.filter(r => r.neve.toLowerCase().includes(query));
     renderRecipes(filtered);
 });
 
@@ -124,7 +129,7 @@ function filterBy(category) {
 // Oldal betöltésekor futó inicializálás
 window.addEventListener('DOMContentLoaded', () => {
     renderHero();
-    renderRecipes(db.recipes);
+    betoltReceptek();
     renderCategories();
     renderNews();
 });

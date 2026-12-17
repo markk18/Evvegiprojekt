@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ízletes Világ</title>
-    
-    
+
+
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <style link rel="stylesheet" href="style.css"></style>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#E8EFE9] selection:text-[#2C2A29]">
 
     <!-- FEJLÉC -->
@@ -43,16 +47,20 @@
                 <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-stone-400">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </span>
-                <input type="text" id="searchInput" placeholder="Keress receptet..." class="w-full pl-12 pr-4 py-3.5 bg-white rounded-full border border-stone-200 text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-400 shadow-sm">
+                <input type="text" id="searchInput" placeholder="Keress receptet..."
+                    class="w-full pl-12 pr-4 py-3.5 bg-white rounded-full border border-stone-200 text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-400 shadow-sm">
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="filterBy('népszerű')" class="bg-white hover:bg-stone-50 border border-stone-200 px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
+                <button onclick="filterBy('népszerű')"
+                    class="bg-white hover:bg-stone-50 border border-stone-200 px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
                     <i class="fa-solid fa-fire text-amber-500 mr-1.5"></i> népszerű
                 </button>
-                <button onclick="filterBy('vegán')" class="bg-white hover:bg-stone-50 border border-stone-200 px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
+                <button onclick="filterBy('vegán')"
+                    class="bg-white hover:bg-stone-50 border border-stone-200 px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
                     <i class="fa-solid fa-seedling text-emerald-600 mr-1.5"></i> vegán
                 </button>
-                <button onclick="filterBy('összes')" class="bg-[#2C2A29] text-white px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
+                <button onclick="filterBy('összes')"
+                    class="bg-[#2C2A29] text-white px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
                     összes
                 </button>
             </div>
@@ -99,6 +107,7 @@
         </div>
     </footer>
 
-<script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
+
 </html>
