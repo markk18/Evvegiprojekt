@@ -89,6 +89,7 @@ const renderRecipes = (items) => {
 // Kategóriák renderelése
 const renderCategories = () => {
     const container = document.getElementById('categoryContainer');
+    container.innerHTML = '';
     db.categories.forEach(c => {
         container.innerHTML += `
             <button onclick="filterBy(${c.k_id})"
@@ -140,6 +141,6 @@ const filterBy = (kategoriaId) => {
 window.addEventListener('DOMContentLoaded', () => {
     renderHero();
     betoltReceptek();
-    renderKategoriak();
+    betoltKategoriak();
     renderNews();
 });
