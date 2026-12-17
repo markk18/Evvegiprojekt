@@ -7,7 +7,12 @@ const router = express.Router()
 router.get("/", async (req, res) => {
     try {
         const [sorok] = await db.query(
-            "SELECT recept_id, neve, ido, adagok FROM receptek"
+            `
+            SELECT r.recept_id, r.neve, r.ido, r.adagok,
+                   r.k_id, k.nev AS kategoria
+            FROM receptek r
+            JOIN kategoria k ON r.k_id = k.k_id
+            ORDER BY r.neve`
         )
         res.json(sorok)
     } catch (err) {

@@ -51,17 +51,9 @@
                     class="w-full pl-12 pr-4 py-3.5 bg-white rounded-full border border-stone-200 text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-400 shadow-sm">
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="filterBy('népszerű')"
-                    class="bg-white hover:bg-stone-50 border border-stone-200 px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
-                    <i class="fa-solid fa-fire text-amber-500 mr-1.5"></i> népszerű
-                </button>
-                <button onclick="filterBy('vegán')"
-                    class="bg-white hover:bg-stone-50 border border-stone-200 px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
-                    <i class="fa-solid fa-seedling text-emerald-600 mr-1.5"></i> vegán
-                </button>
-                <button onclick="filterBy('összes')"
+                <button onclick="filterBy('összes')" onclick="filterBy(0)"
                     class="bg-[#2C2A29] text-white px-5 py-3 rounded-full text-sm font-medium shadow-sm transition">
-                    összes
+                    Összes
                 </button>
             </div>
         </section>
@@ -81,7 +73,7 @@
             <div class="space-y-6">
                 <!-- Kategóriák widget -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-100 space-y-4">
-                    <h3 class="font-serif text-xl font-bold text-[#2C2A29]">Népszerű Kategóriák</h3>
+                    <h3 class="font-serif text-xl font-bold text-[#2C2A29]">Kategóriák</h3>
                     <div id="categoryContainer" class="space-y-3"></div>
                 </div>
 

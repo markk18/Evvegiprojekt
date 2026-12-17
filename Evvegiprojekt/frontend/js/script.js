@@ -7,9 +7,7 @@ const db = {
     },
     recipes: [],
     categories: [
-        { name: "☀️ Reggeli", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
-        { name: "🍲 Ebéd", bg: "bg-[#F7F4EE]", hover: "hover:bg-[#EFECE6]", text: "text-stone-900" },
-        { name: "🥗 Vacsora", bg: "bg-[#E8EFE9]", hover: "hover:bg-[#d9e6db]", text: "text-emerald-900" }
+
     ],
     news: [
         { title: "", sub: "", time: "", image: "" },
@@ -28,6 +26,17 @@ const betoltReceptek = async () => {
         console.log(err)
 
         document.getElementById("recipeGrid").innerHTML = "<p>Nem sikerült betölteni a recepteket. Fut a szerver?</p>"
+    }
+}
+
+//Kategória lekérése backendből
+const betoltKategoriak = async () => {
+    try {
+        const valasz = await fetch("http://localhost:3000/api/kategoria")
+        db.categories = await valasz.json()
+        renderCategories()
+    } catch (err) {
+        console.log(err)
     }
 }
 
@@ -66,7 +75,7 @@ const renderRecipes = (items) => {
             <a href="recept.html?id=${r.recept_id}" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-100 transition flex flex-col justify-between group cursor-pointer">
                 <div class="p-4">
                     <h3 class="font-serif font-bold text-lg text-stone-900 mb-1">${r.neve}</h3>
-                    <p class="text-stone-500 text-xs">${r.adagok} adag</p>
+                    <p class="text-stone-500 text-xs">${r.kategoria} · ${r.adagok} adag</p>
                 </div>
                 <div class="px-4 pb-4 pt-2 flex items-center justify-between text-xs text-stone-500 border-t border-stone-50">
                     <span><i class="fa-regular fa-clock"></i> ${r.ido} perc</span>
@@ -82,11 +91,12 @@ const renderCategories = () => {
     const container = document.getElementById('categoryContainer');
     db.categories.forEach(c => {
         container.innerHTML += `
-                    <a href="#" class="flex items-center justify-between p-3 rounded-xl ${c.bg} ${c.hover} transition font-medium text-sm ${c.text}">
-                        <span>${c.name}</span>
-                        <i class="fa-solid fa-chevron-right text-xs text-stone-400"></i>
-                    </a>
-                `;
+            <button onclick="filterBy(${c.k_id})"
+                class="w-full flex items-center justify-between p-3 rounded-xl bg-[#F7F4EE] hover:bg-[#EFECE6] transition font-medium text-sm text-stone-900">
+                <span>${c.nev}</span>
+                <i class="fa-solid fa-chevron-right text-xs text-stone-400"></i>
+            </button>
+        `;
     });
 }
 
@@ -117,11 +127,11 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 });
 
 // Szűrő gombok logikája
-const filterBy = (category) => {
-    if (category === 'összes') {
+const filterBy = (kategoriaId) => {
+    if (kategoriaId === 0) {
         renderRecipes(db.recipes);
     } else {
-        const filtered = db.recipes.filter(r => r.category === category);
+        const filtered = db.recipes.filter(r => r.k_id === kategoriaId);
         renderRecipes(filtered);
     }
 }
@@ -130,6 +140,6 @@ const filterBy = (category) => {
 window.addEventListener('DOMContentLoaded', () => {
     renderHero();
     betoltReceptek();
-    renderCategories();
+    renderKategoriak();
     renderNews();
 });
